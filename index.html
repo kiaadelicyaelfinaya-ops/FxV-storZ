@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FXV Store</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(#0a0f2c,#000);
+  color:white;
+}
+
+h1{
+  text-align:center;
+  color:#00aaff;
+  margin-top:20px;
+}
+
+.section{
+  background:rgba(0,123,255,0.15);
+  margin:20px;
+  padding:15px;
+  border-radius:12px;
+}
+
+label{
+  display:block;
+  margin:5px;
+}
+
+input{
+  margin:5px 0;
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  width:100%;
+}
+
+button{
+  margin-top:10px;
+  padding:10px;
+  background:#00aaff;
+  border:none;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  width:100%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 FXV STORE 🔥</h1>
+
+<form id="form" action="https://formspree.io/f/mnjlyzqy" method="POST">
+
+<div class="section">
+<h2>Data Pembeli</h2>
+<input name="Nama" id="nama" placeholder="Nama (wajib)" required>
+<input name="Nomor WA" id="nomor" placeholder="Nomor WA (wajib)" required>
+</div>
+
+<div class="section">
+<h2>Fotoshoot</h2>
+
+<label><input type="checkbox" name="Produk" value="Fotoshoot Solo 4K" data-harga="4000" onchange="hitung()"> 4K - 8 foto</label>
+<label><input type="checkbox" name="Produk" value="Fotoshoot Solo 7K" data-harga="7000" onchange="hitung()"> 7K - 16 foto</label>
+<label><input type="checkbox" name="Produk" value="Fotoshoot Solo 12K" data-harga="12000" onchange="hitung()"> 12K - 22 foto</label>
+
+<label><input type="checkbox" name="Produk" value="Fotoshoot Duo 3K" data-harga="3000" onchange="hitung()"> 3K - 5 foto</label>
+<label><input type="checkbox" name="Produk" value="Fotoshoot Duo 7K" data-harga="7000" onchange="hitung()"> 7K - 10 foto</label>
+<label><input type="checkbox" name="Produk" value="Fotoshoot Duo 13K" data-harga="13000" onchange="hitung()"> 13K - 16 foto</label>
+</div>
+
+<div class="section">
+<h2>Videoshoot</h2>
+
+<label><input type="checkbox" name="Produk" value="Videoshoot Solo" data-harga="8000" onchange="hitung()"> Solo (8K)</label>
+<label><input type="checkbox" name="Produk" value="Videoshoot Duo" data-harga="14000" onchange="hitung()"> Duo (14K)</label>
+
+<input name="Link TikTok" id="link" placeholder="Link TikTok (opsional)">
+</div>
+
+<div class="section">
+<h2>Cinematic</h2>
+<input name="Ide Cinematic" id="ide" placeholder="Ide video (opsional)">
+<input name="Durasi Cinematic" id="durasi" placeholder="Durasi (opsional)">
+</div>
+
+<div class="section">
+<h3>Total: Rp <span id="total">0</span></h3>
+<input type="hidden" name="Total Harga" id="totalInput">
+
+<button type="submit" onclick="kirimWA()">Kirim Order</button>
+</div>
+
+</form>
+
+<script>
+function hitung(){
+ let total = 0;
+ document.querySelectorAll('input[type=checkbox]:checked')
+ .forEach(el => total += parseInt(el.dataset.harga));
+
+ document.getElementById('total').innerText = total;
+ document.getElementById('totalInput').value = total;
+}
+
+function kirimWA(){
+ let nama = document.getElementById('nama').value;
+ let nomor = document.getElementById('nomor').value;
+ let total = document.getElementById('total').innerText;
+
+ let produk = [];
+ document.querySelectorAll('input[type=checkbox]:checked')
+ .forEach(el => produk.push(el.value));
+
+ if(!nama || !nomor || produk.length === 0){
+  alert('Isi data dan pilih produk dulu!');
+  event.preventDefault();
+  return;
+ }
+
+ let link = document.getElementById('link').value;
+ let ide = document.getElementById('ide').value;
+ let durasi = document.getElementById('durasi').value;
+
+ let pesan = `Nama: ${nama}
+Nomor: ${nomor}
+Order: ${produk.join(', ')}
+Total: Rp ${total}`;
+
+ if(link) pesan += `\nLink: ${link}`;
+ if(ide) pesan += `\nIde: ${ide}`;
+ if(durasi) pesan += `\nDurasi: ${durasi}`;
+
+ window.open("https://wa.me/6285716008088?text=" + encodeURIComponent(pesan));
+}
+</script>
+
+</body>
+</html>
